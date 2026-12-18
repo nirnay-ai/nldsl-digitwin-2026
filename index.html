@@ -50,6 +50,15 @@ main p.lim { color: var(--muted); font-size: 15.5px; }
 .entry .go { margin: 12px 0 0; font-weight: 700; }
 .entry .go a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) { .shot img, .play, .shot::after { transition: none; } }
+.player { position: relative; }
+.bigplay { position: absolute; z-index: 1; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; padding: 0; border: 0; border-radius: 50%; background: var(--gold);
+  display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 0 12px rgba(231, 172, 44, .30), 0 12px 32px rgba(0, 0, 0, .5); }
+.bigplay[hidden] { display: none; }
+.bigplay i { display: block; width: 0; height: 0; margin-left: 9px; border-left: 34px solid var(--gold-ink); border-top: 20px solid transparent; border-bottom: 20px solid transparent; }
+.bigplay:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+.grid .entry.playing { grid-column: 1 / -1; }
+.entry .go { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; }
+.entry .go a.more { font-weight: 500; font-size: 15px; color: var(--muted); text-decoration-thickness: 1px; text-decoration-color: currentColor; }
 footer { padding: 4px 0 48px; color: var(--muted); font-size: 15px; }
 footer p { margin: 0 0 8px; max-width: 80ch; }
 footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -58,9 +67,10 @@ footer a { color: inherit; text-decoration: underline; text-underline-offset: 2p
 <body>
 <header><div class="wrap"><p class="who">NirnayAI</p><h1>NirnayAI at the NLDSL DigiTwin Grand Challenge 2026</h1><p class="lede">Stage 2: two entries, each told as a story in a short film.</p></div></header>
 <main><div class="wrap grid">
-<section class="entry"><a class="shot" href="portrail-twin/" aria-label="Watch the film of PortRail Twin, 3 minutes"><img src="portrail-twin/poster.jpg" width="1920" height="1080" alt="A frame of the film of PortRail Twin"><span class="play" aria-hidden="true"><i></i></span></a><h2><a href="portrail-twin/">PortRail Twin</a></h2><p class="ch">DigiTwin track, Stage 2. Entry DT26-1281.</p><p class="what">A daily twin of the rail link of Jawaharlal Nehru Port, built from the port&#x27;s own public daily report.</p><p class="go"><a href="portrail-twin/">Watch the film (3 minutes)</a></p></section>
-<section class="entry"><a class="shot" href="freightopt/" aria-label="Watch the film of FreightOpt, 3 minutes"><img src="freightopt/poster.jpg" width="1920" height="1080" alt="A frame of the film of FreightOpt"><span class="play" aria-hidden="true"><i></i></span></a><h2><a href="freightopt/">FreightOpt</a></h2><p class="ch">Freight Transport Model track, Stage 2. Entry FTM26-1118.</p><p class="what">A rail freight network model and optimiser. Its first tested case: domestic urea.</p><p class="go"><a href="freightopt/">Watch the film (3 minutes)</a></p></section>
+<section class="entry"><a class="shot" data-play href="portrail-twin/" data-film="portrail-twin/PortRail_Twin_story.mp4" data-poster="portrail-twin/poster.jpg" aria-label="Play the film of PortRail Twin, 4 minutes"><img src="portrail-twin/poster.jpg" width="1920" height="1080" alt="A frame of the film of PortRail Twin"><span class="play" aria-hidden="true"><i></i></span></a><h2>PortRail Twin</h2><p class="ch">DigiTwin track, Stage 2. Entry DT26-1281.</p><p class="what">A daily twin of the rail link of Jawaharlal Nehru Port, built from the port&#x27;s own public daily report, with a road what-if module (simulated trucks) beside it.</p><p class="go"><a data-play href="portrail-twin/">Watch the film (4 minutes)</a><a class="more" href="portrail-twin/">Data sources and limits</a></p></section>
+<section class="entry"><a class="shot" data-play href="freightopt/" data-film="freightopt/FreightOpt_story.mp4" data-poster="freightopt/poster.jpg" aria-label="Play the film of FreightOpt, 3 minutes"><img src="freightopt/poster.jpg" width="1920" height="1080" alt="A frame of the film of FreightOpt"><span class="play" aria-hidden="true"><i></i></span></a><h2>FreightOpt</h2><p class="ch">Freight Transport Model track, Stage 2. Entry FTM26-1118.</p><p class="what">A rail freight network model and optimiser. Its first tested case: domestic urea.</p><p class="go"><a data-play href="freightopt/">Watch the film (3 minutes)</a><a class="more" href="freightopt/">Data sources and limits</a></p></section>
 </div></main>
 <footer><div class="wrap"><p>Each film page names its data sources and its limits. Both are prototypes, not products in service.</p><p>© 2026 NirnayAI Solutions Private Limited. nirnay.ai</p></div></footer>
+<script>(function(){var es=document.querySelectorAll('.entry');for(var i=0;i<es.length;i++){(function(e){var a=e.querySelector('a.shot');if(!a)return;var ls=e.querySelectorAll('a[data-play]');function go(ev){if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button)return;ev.preventDefault();var v=e.querySelector('video');if(!v){v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.poster=a.getAttribute('data-poster');v.src=a.getAttribute('data-film');var d=document.createElement('div');d.className='player';d.appendChild(v);a.parentNode.replaceChild(d,a);e.classList.add('playing');}v.play();if(v.scrollIntoView)v.scrollIntoView({block:'nearest'});}for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',go);})(es[i]);}})();</script>
 </body>
 </html>
