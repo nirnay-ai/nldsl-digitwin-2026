@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PortRail Twin: the story in 3 minutes</title>
+<style>
+:root { --bg: #f2f4f6; --card: #ffffff; --ink: #111820; --muted: #56616d; --line: #d5dbe1; --band: #041530; --band-ink: #ffffff; --band-muted: #aeb9c4;
+  --gold: #E7AC2C; --gold-ink: #041530; --ring: #9a6b00; --leaf: #54AE2A; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e1319; --card: #161d25; --ink: #eef1f4; --muted: #a3adb8; --line: #2b3541; --band: #020b1a; --ring: #E7AC2C; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+header { background: var(--band); color: var(--band-ink); padding: 40px 0 36px; border-bottom: 5px solid var(--leaf); }
+header p { margin: 0; color: var(--band-muted); }
+header .who { font-weight: 650; letter-spacing: .01em; color: var(--band-ink); }
+h1 { margin: 12px 0 12px; font-size: clamp(28px, 4.8vw, 46px); line-height: 1.08; letter-spacing: -.02em; font-weight: 750; max-width: 22ch; text-wrap: balance; }
+header .lede { max-width: 66ch; font-size: 18px; }
+header .reg { margin-top: 10px; color: var(--gold); font-weight: 650; }
+main { padding: 28px 0 40px; }
+video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; }
+main p { max-width: 74ch; }
+main p.lim { color: var(--muted); font-size: 15.5px; }
+.entry { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.entry:first-child { padding-top: 4px; }
+.entry h2 { margin: 0; font-size: 27px; line-height: 1.15; letter-spacing: -.01em; }
+.entry .ch { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.entry .what { margin: 10px 0 0; max-width: 64ch; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 20px 9px 16px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; background: var(--gold); color: var(--gold-ink); }
+.btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.btn i { display: block; width: 0; height: 0; border-left: 13px solid var(--gold-ink); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+footer { padding: 4px 0 48px; color: var(--muted); font-size: 15px; }
+footer p { margin: 0 0 8px; max-width: 80ch; }
+footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><p class="who">NirnayAI</p><h1>PortRail Twin: the story in 3 minutes</h1><p class="lede">A daily twin of the rail link of Jawaharlal Nehru Port, built from the port&#x27;s own public daily report.</p><p class="reg">NLDSL DigiTwin Grand Challenge 2026, DigiTwin track, Stage 2. Entry DT26-1281.</p></div></header>
+<main><div class="wrap"><video controls preload="metadata" playsinline poster="poster.jpg" src="PortRail_Twin_story.mp4"></video>
+<p>The film tells it as a story: one container that waits, the queue, how the twin reads the port&#x27;s daily report, the replay, and its limits. About 3 minutes, with voice and captions.</p>
+<p class="lim">Limits, in plain words: a replay on past data; today no port or operator acts on the twin. The rule&#x27;s two numbers were set with this surge in view; a rule chosen on six earlier surges alone gave 37.8%. The replay assumes no lead time for a train. The road what-if module is simulated, and no benefit is claimed for it.</p></div></main>
+<footer><div class="wrap"><p>Data credits. The port&#x27;s daily rail and berth reports and its other public pages: Jawaharlal Nehru Port Authority (jnport.gov.in). Monthly dwell times: NLDSL&#x27;s Logistics Data Bank reports, as published on the port&#x27;s site. A prototype, not a product in service: today no port or operator acts on the twin.</p><p>© 2026 NirnayAI Solutions Private Limited. nirnay.ai</p></div></footer>
+</body>
+</html>
