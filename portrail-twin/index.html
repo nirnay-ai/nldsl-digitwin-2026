@@ -33,6 +33,23 @@ main p.lim { color: var(--muted); font-size: 15.5px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 20px 9px 16px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; background: var(--gold); color: var(--gold-ink); }
 .btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
 .btn i { display: block; width: 0; height: 0; border-left: 13px solid var(--gold-ink); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 36px 32px; align-items: start; }
+.grid .entry { padding: 0; border: 0; }
+.shot { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: var(--band); box-shadow: 0 0 0 1px var(--line); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.shot::after { content: ""; position: absolute; inset: 0; background: rgba(4, 21, 48, .18); transition: background .2s ease; }
+.play { position: absolute; z-index: 1; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--gold);
+  display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(231, 172, 44, .30), 0 12px 32px rgba(0, 0, 0, .5); transition: transform .2s ease; }
+.play i { display: block; width: 0; height: 0; margin-left: 8px; border-left: 30px solid var(--gold-ink); border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
+.shot:hover .play, .shot:focus-visible .play { transform: scale(1.09); }
+.shot:hover img { transform: scale(1.03); }
+.shot:hover::after { background: rgba(4, 21, 48, 0); }
+.shot:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+.grid .entry h2 { margin-top: 18px; }
+.entry h2 a { color: inherit; text-decoration: none; }
+.entry .go { margin: 12px 0 0; font-weight: 700; }
+.entry .go a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .shot img, .play, .shot::after { transition: none; } }
 footer { padding: 4px 0 48px; color: var(--muted); font-size: 15px; }
 footer p { margin: 0 0 8px; max-width: 80ch; }
 footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
